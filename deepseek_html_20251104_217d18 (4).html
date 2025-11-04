@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicomax Group - Building Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a8f;
+            --secondary: #d4af37;
+            --charcoal: #2c3e50;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #c19b25;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-bottom {
+            padding-top: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Vision Section */
+        .vision {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--charcoal) 0%, #1a252f 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .vision-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .vision-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+
+        .vision-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .vision-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .mission-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .mission-text {
+            flex: 1;
+        }
+
+        .mission-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .mission-points {
+            list-style: none;
+        }
+
+        .mission-points li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .mission-points li:hover {
+            transform: translateX(10px);
+        }
+
+        .mission-points i {
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .mission-points span {
+            font-size: 1rem;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        .mission-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .mission-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Companies Section */
+        .companies {
+            padding: 100px 0;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .company-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .company-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .company-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .company-card:hover .company-image img {
+            transform: scale(1.1);
+        }
+
+        .company-info {
+            padding: 25px;
+        }
+
+        .company-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .company-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Company Pages */
+        .company-page {
+            display: none;
+            padding: 120px 0 80px;
+            background-color: var(--light);
+        }
+
+        .company-page.active {
+            display: block;
+        }
+
+        .company-hero {
+            padding: 60px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .company-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .company-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Product Details Page */
+        .product-details-page {
+            display: none;
+            padding: 120px 0 80px;
+            background-color: var(--light);
+        }
+
+        .product-details-page.active {
+            display: block;
+        }
+
+        .product-details {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .product-details-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-details-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-details-info {
+            flex: 1;
+        }
+
+        .product-details-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .product-details-info .price {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .product-details-info .description {
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .specifications {
+            margin-bottom: 30px;
+        }
+
+        .specifications h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .specifications ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .specifications li {
+            margin-bottom: 8px;
+        }
+
+        .related-products {
+            margin-top: 60px;
+        }
+
+        .related-products h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--secondary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .mission-content, .product-details {
+                flex-direction: column;
+            }
+
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                display: none;
+            }
+
+            nav.active ul {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .vision-text h3 {
+                font-size: 1.6rem;
+            }
+            
+            .mission-text h3 {
+                font-size: 1.5rem;
+            }
+            
+            .company-hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-building" style="font-size: 2rem; color: var(--secondary);"></i>
+                    <h1>Nicomax Group</h1>
+                </div>
+                <div class="contact-info">
+                    <div>
+                        <i class="fas fa-phone"></i>
+                        <span>+254 700 000 000</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@nicomaxgroup.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <nav>
+                    <div class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#vision">Vision</a></li>
+                        <li><a href="#mission">Mission</a></li>
+                        <li><a href="#companies">Our Companies</a></li>
+                        <li><a href="#values">Our Values</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Building a Sustainable Future</h2>
+                    <p>Nicomax Group is a diversified conglomerate with interests in hardware, solar energy, and construction services, committed to excellence and innovation.</p>
+                    <a href="#about" class="btn">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Nicomax Group</h2>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Story</h3>
+                        <p>Founded with a vision to drive economic growth through diversified business interests, Nicomax Group has established itself as a leader in multiple sectors across the region.</p>
+                        <p>With our flagship companies - Rafiki Hardware, Nicomax Solar, and Nicomax Contractors & Consultancy Services - we provide comprehensive solutions that cater to both individual and corporate clients.</p>
+                        <p>Our commitment to quality, innovation, and customer satisfaction has been the cornerstone of our success and growth over the years.</p>
+                        <a href="#companies" class="btn">Our Companies</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Nicomax Group Office">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="vision" id="vision">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Vision</h2>
+                </div>
+                <div class="vision-content">
+                    <div class="vision-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="vision-text">
+                        <h3>To be East Africa's leading integrated business conglomerate, driving sustainable development through innovation and excellence</h3>
+                        <p>We envision a future where Nicomax Group is synonymous with quality, reliability, and transformative growth across all our business sectors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission" id="mission">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Mission</h2>
+                </div>
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <h3>To deliver exceptional value to our stakeholders through diversified business excellence</h3>
+                        <ul class="mission-points">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Provide high-quality products and services that meet evolving market needs</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Foster sustainable business practices that benefit communities and the environment</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Drive innovation and technological advancement across all our operations</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Create lasting value for shareholders, employees, and partners</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <span>Maintain the highest standards of integrity and corporate governance</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mission-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Nicomax Mission">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section class="companies" id="companies">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Companies</h2>
+                </div>
+                <div class="companies-grid">
+                    <!-- Rafiki Hardware -->
+                    <div class="company-card">
+                        <div class="company-image">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Rafiki Hardware">
+                        </div>
+                        <div class="company-info">
+                            <h3>Rafiki Hardware</h3>
+                            <p>Your one-stop shop for all hardware needs. From construction materials to tools and equipment, we provide quality products for both small-scale and large-scale projects.</p>
+                            <a href="#" class="btn learn-more" data-company="rafiki">Learn More</a>
+                        </div>
+                    </div>
+
+                    <!-- Nicomax Solar -->
+                    <div class="company-card">
+                        <div class="company-image">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Nicomax Solar">
+                        </div>
+                        <div class="company-info">
+                            <h3>Nicomax Solar</h3>
+                            <p>Leading the renewable energy revolution with innovative solar solutions for residential, commercial, and industrial applications. We make clean energy accessible and affordable.</p>
+                            <a href="#" class="btn learn-more" data-company="solar">Learn More</a>
+                        </div>
+                    </div>
+
+                    <!-- Nicomax Contractors & Consultancy -->
+                    <div class="company-card">
+                        <div class="company-image">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Nicomax Contractors">
+                        </div>
+                        <div class="company-info">
+                            <h3>Nicomax Contractors & Consultancy</h3>
+                            <p>Expert construction and consultancy services for projects of all sizes. From planning to execution, we deliver excellence in construction management and advisory services.</p>
+                            <a href="#" class="btn learn-more" data-company="contractors">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values" id="values">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Excellence</h3>
+                        <p>We strive for the highest standards in all our operations and deliverables.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>We embrace new ideas and technologies to drive progress and efficiency.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Integrity</h3>
+                        <p>We conduct our business with honesty, transparency, and ethical practices.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Collaboration</h3>
+                        <p>We believe in the power of teamwork and building strong partnerships.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Company Pages -->
+    
+    <!-- Rafiki Hardware Page -->
+    <section id="rafiki-page" class="company-page">
+        <div class="company-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');">
+            <div class="container">
+                <a href="#" class="back-btn back-to-companies">
+                    <i class="fas fa-arrow-left"></i> Back to Companies
+                </a>
+                <h2>Rafiki Hardware</h2>
+                <p>Your trusted partner for quality hardware and construction materials</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products</h2>
+                <p>Quality hardware solutions for every need</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-company="rafiki" data-product="electrical-equipment">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-76b1c54d5b0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Electrical Equipment">
+                    </div>
+                    <div class="product-info">
+                        <h4>Electrical Equipment</h4>
+                        <p>Wires, switches, conduits, and safety equipment</p>
+                        <div class="product-price">From KES 180</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="rafiki" data-product="power-tools">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581093458791-8a6a6e7bffff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Power Tools">
+                    </div>
+                    <div class="product-info">
+                        <h4>Power Tools</h4>
+                        <p>Professional-grade drills, saws, and sanders for all construction needs</p>
+                        <div class="product-price">From KES 2,500</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="rafiki" data-product="building-materials">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Building Materials">
+                    </div>
+                    <div class="product-info">
+                        <h4>Building Materials</h4>
+                        <p>High-quality cement, steel, bricks, and roofing materials</p>
+                        <div class="product-price">From KES 650/bag</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="rafiki" data-product="plumbing-supplies">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1586023492120-6d1f2a031c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Plumbing Supplies">
+                    </div>
+                    <div class="product-info">
+                        <h4>Plumbing Supplies</h4>
+                        <p>Complete range of pipes, fittings, and fixtures</p>
+                        <div class="product-price">From KES 350</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="rafiki" data-product="hand-tools">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Hand Tools">
+                    </div>
+                    <div class="product-info">
+                        <h4>Hand Tools</h4>
+                        <p>Hammers, screwdrivers, wrenches, and measuring tools</p>
+                        <div class="product-price">From KES 450</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="rafiki" data-product="safety-equipment">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Safety Equipment">
+                    </div>
+                    <div class="product-info">
+                        <h4>Safety Equipment</h4>
+                        <p>Helmets, gloves, goggles, and protective gear</p>
+                        <div class="product-price">From KES 800</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nicomax Solar Page -->
+    <section id="solar-page" class="company-page">
+        <div class="company-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');">
+            <div class="container">
+                <a href="#" class="back-btn back-to-companies">
+                    <i class="fas fa-arrow-left"></i> Back to Companies
+                </a>
+                <h2>Nicomax Solar</h2>
+                <p>Harnessing the power of the sun for a sustainable future</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Solar Solutions</h2>
+                <p>Clean energy for homes, businesses, and industries</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-company="solar" data-product="solar-panels">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Panels">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Panels</h4>
+                        <p>High-efficiency monocrystalline and polycrystalline panels</p>
+                        <div class="product-price">From KES 8,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="solar" data-product="solar-inverters">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Inverters">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Inverters</h4>
+                        <p>Grid-tie and off-grid inverters for various applications</p>
+                        <div class="product-price">From KES 15,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="solar" data-product="solar-batteries">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1592495870055-6a1d5c5f0b8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Batteries">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Batteries</h4>
+                        <p>Deep cycle batteries for energy storage solutions</p>
+                        <div class="product-price">From KES 12,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="solar" data-product="solar-water-heaters">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1573152958735-6e89e6b6a1e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Water Heaters">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Water Heaters</h4>
+                        <p>Energy-efficient water heating systems for homes</p>
+                        <div class="product-price">From KES 45,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="solar" data-product="solar-street-lights">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Street Lights">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Street Lights</h4>
+                        <p>Autonomous lighting solutions for streets and public spaces</p>
+                        <div class="product-price">From KES 8,500</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="solar" data-product="solar-installation-kits">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Installation Kits">
+                    </div>
+                    <div class="product-info">
+                        <h4>Solar Installation Kits</h4>
+                        <p>Complete packages for residential solar systems</p>
+                        <div class="product-price">From KES 85,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nicomax Contractors Page -->
+    <section id="contractors-page" class="company-page">
+        <div class="company-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <div class="container">
+                <a href="#" class="back-btn back-to-companies">
+                    <i class="fas fa-arrow-left"></i> Back to Companies
+                </a>
+                <h2>Nicomax Contractors & Consultancy</h2>
+                <p>Building your vision with expertise and precision</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive construction and consultancy solutions</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-company="contractors" data-product="residential-construction">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.3&auto=format&fit=crop&w=1000&q=80" alt="Residential Construction">
+                    </div>
+                    <div class="product-info">
+                        <h4>Residential Construction</h4>
+                        <p>Custom home building and residential development projects</p>
+                        <div class="product-price">Custom Quotes</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="contractors" data-product="commercial-construction">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Commercial Construction">
+                    </div>
+                    <div class="product-info">
+                        <h4>Commercial Construction</h4>
+                        <p>Office buildings, retail spaces, and commercial complexes</p>
+                        <div class="product-price">Custom Quotes</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="contractors" data-product="architectural-design">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Architectural Design">
+                    </div>
+                    <div class="product-info">
+                        <h4>Architectural Design</h4>
+                        <p>Creative and functional building designs and plans</p>
+                        <div class="product-price">From KES 50,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="contractors" data-product="project-management">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581093458791-8a6a6e7bffff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project Management">
+                    </div>
+                    <div class="product-info">
+                        <h4>Project Management</h4>
+                        <p>End-to-end management of construction projects</p>
+                        <div class="product-price">From KES 80,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="contractors" data-product="structural-engineering">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Structural Engineering">
+                    </div>
+                    <div class="product-info">
+                        <h4>Structural Engineering</h4>
+                        <p>Expert analysis and design of building structures</p>
+                        <div class="product-price">From KES 35,000</div>
+                    </div>
+                </div>
+                <div class="product-card" data-company="contractors" data-product="renovation-services">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Renovation Services">
+                    </div>
+                    <div class="product-info">
+                        <h4>Renovation Services</h4>
+                        <p>Transforming existing spaces with quality renovations</p>
+                        <div class="product-price">Custom Quotes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Pages -->
+    
+    <!-- Electrical Equipment Details -->
+    <section id="electrical-equipment-details" class="product-details-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="back-to-company">Rafiki Hardware</a>
+                <span>></span>
+                <a href="#" class="back-to-products">Products</a>
+                <span>></span>
+                <span>Electrical Equipment</span>
+            </div>
+            
+            <div class="product-details">
+                <div class="product-details-image">
+                    <img src="https://images.unsplash.com/photo-1558618047-76b1c54d5b0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Electrical Equipment">
+                </div>
+                <div class="product-details-info">
+                    <h3>Electrical Equipment</h3>
+                    <div class="price">From KES 180</div>
+                    <p class="description">Our comprehensive range of electrical equipment includes everything you need for residential, commercial, and industrial electrical installations. All our products meet the highest safety standards and are sourced from reputable manufacturers.</p>
+                    
+                    <div class="specifications">
+                        <h4>Product Range</h4>
+                        <ul>
+                            <li><strong>Electrical Cables:</strong> Various gauges and types including PVC, XLPE, and armoured cables</li>
+                            <li><strong>Switches & Sockets:</strong> Single-pole, double-pole, intermediate, and dimmer switches</li>
+                            <li><strong>Conduits & Fittings:</strong> PVC and metal conduits with complete fitting accessories</li>
+                            <li><strong>Circuit Breakers:</strong> MCBs, RCCBs, and distribution boards for safety</li>
+                            <li><strong>Wiring Accessories:</strong> Junction boxes, cable ties, connectors, and terminal blocks</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#contact" class="btn">Inquire Now</a>
+                </div>
+            </div>
+            
+            <div class="related-products">
+                <h3>Related Products</h3>
+                <div class="products-grid">
+                    <div class="product-card" data-company="rafiki" data-product="cables">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1586023492120-6d1f2a031c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Electrical Cables">
+                        </div>
+                        <div class="product-info">
+                            <h4>Electrical Cables</h4>
+                            <p>Copper and aluminum cables in various sizes and specifications</p>
+                            <div class="product-price">From KES 250/roll</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="rafiki" data-product="switches">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1581093458791-8a6a6e7bffff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Switches">
+                        </div>
+                        <div class="product-info">
+                            <h4>Switches & Sockets</h4>
+                            <p>Modern and traditional switches for all applications</p>
+                            <div class="product-price">From KES 180</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="rafiki" data-product="conduits">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Conduits & Fittings">
+                        </div>
+                        <div class="product-info">
+                            <h4>Conduits & Fittings</h4>
+                            <p>PVC and metal conduits with complete fitting systems</p>
+                            <div class="product-price">From KES 350</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar Panels Details -->
+    <section id="solar-panels-details" class="product-details-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="back-to-company">Nicomax Solar</a>
+                <span>></span>
+                <a href="#" class="back-to-products">Products</a>
+                <span>></span>
+                <span>Solar Panels</span>
+            </div>
+            
+            <div class="product-details">
+                <div class="product-details-image">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Panels">
+                </div>
+                <div class="product-details-info">
+                    <h3>Solar Panels</h3>
+                    <div class="price">From KES 8,000</div>
+                    <p class="description">High-efficiency solar panels designed for maximum energy production in various conditions. Our panels are durable, weather-resistant, and come with comprehensive warranties.</p>
+                    
+                    <div class="specifications">
+                        <h4>Product Range</h4>
+                        <ul>
+                            <li><strong>Monocrystalline Panels:</strong> High efficiency (20%+) with sleek black design</li>
+                            <li><strong>Polycrystalline Panels:</strong> Cost-effective solution with good efficiency (16-18%)</li>
+                            <li><strong>Thin-Film Panels:</strong> Flexible and lightweight options for special applications</li>
+                            <li><strong>Bifacial Panels:</strong> Generate power from both sides for increased output</li>
+                            <li><strong>Commercial Grade:</strong> Heavy-duty panels for industrial and large-scale applications</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#contact" class="btn">Inquire Now</a>
+                </div>
+            </div>
+            
+            <div class="related-products">
+                <h3>Related Products</h3>
+                <div class="products-grid">
+                    <div class="product-card" data-company="solar" data-product="solar-inverters">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Inverters">
+                        </div>
+                        <div class="product-info">
+                            <h4>Solar Inverters</h4>
+                            <p>Convert DC to AC power for home and business use</p>
+                            <div class="product-price">From KES 15,000</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="solar" data-product="solar-batteries">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1592495870055-6a1d5c5f0b8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Batteries">
+                        </div>
+                        <div class="product-info">
+                            <h4>Solar Batteries</h4>
+                            <p>Energy storage solutions for off-grid and backup power</p>
+                            <div class="product-price">From KES 12,000</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="solar" data-product="solar-installation-kits">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Solar Installation Kits">
+                        </div>
+                        <div class="product-info">
+                            <h4>Installation Kits</h4>
+                            <p>Complete packages for residential solar systems</p>
+                            <div class="product-price">From KES 85,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Residential Construction Details -->
+    <section id="residential-construction-details" class="product-details-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" class="back-to-company">Nicomax Contractors</a>
+                <span>></span>
+                <a href="#" class="back-to-products">Services</a>
+                <span>></span>
+                <span>Residential Construction</span>
+            </div>
+            
+            <div class="product-details">
+                <div class="product-details-image">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.3&auto=format&fit=crop&w=1000&q=80" alt="Residential Construction">
+                </div>
+                <div class="product-details-info">
+                    <h3>Residential Construction</h3>
+                    <div class="price">Custom Quotes</div>
+                    <p class="description">Complete residential construction services from concept to completion. We specialize in building quality homes that meet your specific needs, budget, and timeline while adhering to the highest construction standards.</p>
+                    
+                    <div class="specifications">
+                        <h4>Our Services Include</h4>
+                        <ul>
+                            <li><strong>Custom Home Building:</strong> Tailored designs to match your lifestyle and preferences</li>
+                            <li><strong>Residential Developments:</strong> Multi-unit projects and estate developments</li>
+                            <li><strong>Home Extensions:</strong> Adding space and value to your existing property</li>
+                            <li><strong>Kitchen & Bathroom Renovations:</strong> Modernizing your living spaces</li>
+                            <li><strong>Project Management:</strong> End-to-end oversight ensuring quality and timely completion</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#contact" class="btn">Get Quote</a>
+                </div>
+            </div>
+            
+            <div class="related-products">
+                <h3>Related Services</h3>
+                <div class="products-grid">
+                    <div class="product-card" data-company="contractors" data-product="architectural-design">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Architectural Design">
+                        </div>
+                        <div class="product-info">
+                            <h4>Architectural Design</h4>
+                            <p>Creative and functional building designs and plans</p>
+                            <div class="product-price">From KES 50,000</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="contractors" data-product="project-management">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1581093458791-8a6a6e7bffff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Project Management">
+                        </div>
+                        <div class="product-info">
+                            <h4>Project Management</h4>
+                            <p>End-to-end management of construction projects</p>
+                            <div class="product-price">From KES 80,000</div>
+                        </div>
+                    </div>
+                    <div class="product-card" data-company="contractors" data-product="renovation-services">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558618047-78f1b8b8b8b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Renovation Services">
+                        </div>
+                        <div class="product-info">
+                            <h4>Renovation Services</h4>
+                            <p>Transforming existing spaces with quality renovations</p>
+                            <div class="product-price">Custom Quotes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nicomax Group</h3>
+                    <p>Building a sustainable future through diversified business interests and commitment to excellence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Companies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="learn-more" data-company="rafiki">Rafiki Hardware</a></li>
+                        <li><a href="#" class="learn-more" data-company="solar">Nicomax Solar</a></li>
+                        <li><a href="#" class="learn-more" data-company="contractors">Nicomax Contractors & Consultancy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#vision">Vision</a></li>
+                        <li><a href="#mission">Mission</a></li>
+                        <li><a href="#companies">Our Companies</a></li>
+                        <li><a href="#values">Our Values</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Nairobi, Kenya</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+254 700 000 000</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@nicomaxgroup.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nicomax Group. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Track current company for navigation
+        let currentCompany = '';
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Company Pages Navigation
+        document.querySelectorAll('.learn-more').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const company = this.getAttribute('data-company');
+                currentCompany = company;
+                
+                // Hide main content
+                document.getElementById('main-content').style.display = 'none';
+                
+                // Hide all company pages
+                document.querySelectorAll('.company-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Hide all product detail pages
+                document.querySelectorAll('.product-details-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected company page
+                document.getElementById(`${company}-page`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Back to Companies
+        document.querySelectorAll('.back-to-companies').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Show main content
+                document.getElementById('main-content').style.display = 'block';
+                
+                // Hide all company pages
+                document.querySelectorAll('.company-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Hide all product detail pages
+                document.querySelectorAll('.product-details-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Scroll to companies section
+                document.getElementById('companies').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Product Card Navigation
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                const product = this.getAttribute('data-product');
+                const company = this.getAttribute('data-company');
+                currentCompany = company;
+                
+                // Hide all company pages
+                document.querySelectorAll('.company-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Hide all product detail pages
+                document.querySelectorAll('.product-details-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected product detail page
+                document.getElementById(`${product}-details`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Back to Products from Product Details
+        document.querySelectorAll('.back-to-products').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hide all product detail pages
+                document.querySelectorAll('.product-details-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the company page
+                document.getElementById(`${currentCompany}-page`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Back to Company from Product Details
+        document.querySelectorAll('.back-to-company').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hide all product detail pages
+                document.querySelectorAll('.product-details-page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the company page
+                document.getElementById(`${currentCompany}-page`).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
